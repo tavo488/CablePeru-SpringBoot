@@ -1,0 +1,60 @@
+/* Estilos extra para las páginas internas (se suma a estilos_Pg_Principal.css) */
+
+.page-hero {
+    padding: 140px 0 70px;
+    background: linear-gradient(120deg, #003b7a 0%, #006dcc 60%, #00a8e8 100%);
+    color: #fff;
+    text-align: center;
+}
+.page-hero .container > span { font-size: 13px; font-weight: 800; color: var(--amarillo); letter-spacing: .5px; }
+.page-hero h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; margin: 10px 0; }
+.page-hero p { max-width: 640px; margin: 0 auto; color: rgba(255,255,255,.85); font-size: 17px; }
+
+.bloque-info { background: var(--gris-claro); border-radius: 20px; padding: 30px; height: 100%; border: 1px solid var(--borde); }
+.bloque-info > i { font-size: 30px; color: var(--azul); }
+.bloque-info h3 { font-size: 21px; font-weight: 800; margin: 12px 0 8px; }
+.bloque-info p { color: var(--gris); margin: 0; }
+
+/* Pasos del proceso: Solicitud -> Contratación -> Instalación */
+.paso { text-align: center; padding: 10px 15px; }
+.paso .num { width: 54px; height: 54px; border-radius: 50%; background: var(--azul); color: #fff; display: inline-flex;
+    align-items: center; justify-content: center; font-weight: 800; font-size: 22px; margin-bottom: 12px; }
+.paso h3 { font-size: 18px; font-weight: 800; }
+.paso p { color: var(--gris); font-size: 15px; margin: 0; }
+
+/* Filtro de planes por TipoPlan */
+.filtro-planes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 35px; }
+.filtro-planes .btn { border: 1px solid var(--azul); color: var(--azul); border-radius: 30px; padding: 8px 22px; font-weight: 700; }
+.filtro-planes .btn.activo, .filtro-planes .btn:hover { background: var(--azul); color: #fff; }
+
+/* Seguimiento (línea de tiempo) */
+.seg-card { background: var(--gris-claro); border: 1px solid var(--borde); border-radius: 20px; padding: 35px; }
+.linea-tiempo { list-style: none; padding: 0; margin: 25px 0 0; }
+.linea-tiempo li { display: flex; gap: 15px; padding-bottom: 22px; position: relative; }
+.linea-tiempo li:not(:last-child)::before { content: ""; position: absolute; left: 17px; top: 38px; bottom: 0; width: 2px; background: var(--borde); }
+.linea-tiempo .punto { flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--borde); color: var(--gris);
+    display: flex; align-items: center; justify-content: center; }
+.linea-tiempo .ok .punto { background: #198754; color: #fff; }
+.linea-tiempo .error .punto { background: #dc3545; color: #fff; }
+.linea-tiempo strong { display: block; }
+.linea-tiempo small { color: var(--gris); }
+
+.form-contacto { background: var(--gris-claro); padding: 35px; border-radius: 20px; border: 1px solid var(--borde); }
+.form-contacto label { font-weight: 600; margin-bottom: 6px; }
+.contacto-pagina { background: var(--azul-oscuro); color: #fff; border-radius: 20px; padding: 35px; height: 100%; }
+
+@media (max-width: 575px) {
+    .page-hero { padding: 120px 0 50px; }
+    .seg-card, .form-contacto { padding: 22px; }
+}
+
+/* Imagen del plan (según su tipo: Internet, TV o Combo) */
+.plan-card { padding-top: 0; overflow: hidden; }
+.plan-img {
+    display: block;
+    width: calc(100% + 60px);
+    margin: 0 -30px 18px;
+    height: 150px;
+    object-fit: cover;
+    background: var(--gris-claro);
+}

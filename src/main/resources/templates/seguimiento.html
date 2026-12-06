@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Seguimiento')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('seguimiento')}"></nav>
+
+<header class="page-hero">
+    <div class="container">
+        <span>SEGUIMIENTO</span>
+        <h1>Consulta el estado de tu contratación</h1>
+        <p>Ingresa el código de tu solicitud para conocer en qué etapa se encuentra tu proceso.</p>
+    </div>
+</header>
+
+<section class="seccion">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="seg-card">
+                    <form th:action="@{/seguimiento}" method="get">
+                        <label class="fw-semibold mb-2" for="codigoSolicitud">Código de solicitud</label>
+                        <div class="input-group">
+                            <input type="text" id="codigoSolicitud" name="codigo" class="form-control" placeholder="Ej. SOL-000001" th:value="${codigo}" required>
+                            <button type="submit" class="btn btn-cobertura" style="width:auto;">Consultar</button>
+                        </div>
+                    </form>
+
+                    <div th:if="${buscado != null and solicitud == null}" class="alert alert-warning mt-3 mb-0">
+                        No encontramos la solicitud <strong th:text="${codigo}"></strong>. Revisa el código e inténtalo de nuevo.
+                    </div>
+
+                    <th:block th:if="${solicitud != null}">
+                        <p class="mt-4 mb-0">Código: <strong th:text="${solicitud.codigo()}"></strong> ·
+                            Plan: <strong th:text="${solicitud.plan.nombre}"></strong> ·
+                            Zona: <strong th:text="${solicitud.zonaCobertura}"></strong></p>
+                        <ul class="linea-tiempo">
+                            <li th:classappend="${solicitud.estado.name() == 'APROBADA'} ? 'ok' : (${solicitud.estado.name() == 'RECHAZADA'} ? 'error' : '')">
+                                <span class="punto"><i class="bi" th:classappend="${solicitud.estado.name() == 'APROBADA'} ? 'bi-check-lg' : (${solicitud.estado.name() == 'RECHAZADA'} ? 'bi-x-lg' : 'bi-hourglass-split')"></i></span>
+                                <div><strong>Solicitud de contratación</strong><small>Estado: <span th:text="${solicitud.estado}"></span> · <span th:text="${solicitud.fechaSolicitud}"></span></small></div>
+                            </li>
+                            <li th:if="${#lists.isEmpty(solicitud.contrataciones)}">
+                                <span class="punto"><i class="bi bi-file-earmark-text"></i></span>
+                                <div><strong>Contratación</strong><small>Pendiente de aprobación</small></div>
+                            </li>
+                            <th:block th:each="c : ${solicitud.contrataciones}">
+                                <li class="ok">
+                                    <span class="punto"><i class="bi bi-file-earmark-check"></i></span>
+                                    <div><strong>Contratación</strong><small>N.º de contrato: <span th:text="${c.numeroContrato}"></span></small></div>
+                                </li>
+                                <li th:classappend="${c.instalacion != null and c.instalacion.estado.name() == 'REALIZADA'} ? 'ok' : ''">
+                                    <span class="punto"><i class="bi bi-tools"></i></span>
+                                    <div><strong>Instalación</strong>
+                                        <small th:if="${c.instalacion == null}">Por programar</small>
+                                        <small th:if="${c.instalacion != null}">Estado: <span th:text="${c.instalacion.estado}"></span> · Programada: <span th:text="${c.instalacion.fechaProgramada}"></span></small></div>
+                                </li>
+                            </th:block>
+                            <li th:if="${#lists.isEmpty(solicitud.contrataciones)}">
+                                <span class="punto"><i class="bi bi-tools"></i></span>
+                                <div><strong>Instalación</strong><small>Pendiente</small></div>
+                            </li>
+                        </ul>
+                    </th:block>
+
+                    <p class="text-muted small mt-4 mb-0">Encuentras el código de tu solicitud en <a th:href="@{/cliente}">Mi cuenta</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

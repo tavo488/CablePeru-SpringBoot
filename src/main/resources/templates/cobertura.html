@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cobertura')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('cobertura')}"></nav>
+
+<header class="page-hero">
+    <div class="container">
+        <span>COBERTURA</span>
+        <h1>¿Tu zona tiene cobertura?</h1>
+        <p>Verifica antes de contratar si podemos llevar nuestro servicio hasta tu domicilio.</p>
+    </div>
+</header>
+
+<section class="seccion cobertura">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <div class="cobertura-texto">
+                    <span>ZONAS DE ATENCIÓN</span>
+                    <h2 class="fs-1">Consulta tu cobertura</h2>
+                    <p>Indica tu distrito y te decimos si podemos instalar el servicio.</p>
+                    <div class="cobertura-beneficio">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <div><strong>Distritos con atención</strong>
+                            <p th:text="${#strings.listJoin(zonas, ', ')}">Los Olivos, ...</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="cobertura-formulario">
+                    <h3>¿En qué distrito vives?</h3>
+                    <form th:action="@{/cobertura}" method="get">
+                        <div class="mb-3">
+                            <label for="distrito">Distrito</label>
+                            <input id="distrito" name="distrito" list="listaZonas" class="form-control" th:value="${distrito}" placeholder="Ej. Los Olivos" required>
+                            <datalist id="listaZonas"><option th:each="z : ${zonas}" th:value="${z}"></option></datalist>
+                        </div>
+                        <button type="submit" class="btn btn-cobertura"><i class="bi bi-search"></i> Consultar cobertura</button>
+                    </form>
+
+                    <div th:if="${hayCobertura != null and hayCobertura}" class="alert alert-success mt-3 mb-0">
+                        <strong><i class="bi bi-check-circle-fill"></i> ¡Tenemos cobertura en <span th:text="${distrito}"></span>!</strong><br>
+                        Elige tu plan y haz tu solicitud. <a th:href="@{/planes}">Ver planes</a>
+                    </div>
+                    <div th:if="${hayCobertura != null and !hayCobertura}" class="alert alert-warning mt-3 mb-0">
+                        <strong>Por ahora no llegamos a <span th:text="${distrito}"></span>.</strong><br>
+                        Puedes <a th:href="@{/contacto}">escribirnos</a> y te avisaremos cuando tengamos disponibilidad.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

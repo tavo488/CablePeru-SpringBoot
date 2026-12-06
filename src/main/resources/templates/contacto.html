@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contacto')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('contacto')}"></nav>
+
+<header class="page-hero">
+    <div class="container">
+        <span>CONTACTO</span>
+        <h1>Estamos aquí para atenderte</h1>
+        <p>Comunícate con nosotros mediante nuestros diferentes canales de atención.</p>
+    </div>
+</header>
+
+<section class="seccion">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="contacto-pagina">
+                    <h3 class="fw-bold mb-4">Canales de atención</h3>
+                    <div class="contacto-items">
+                        <div class="contacto-item"><i class="bi bi-telephone-fill"></i>
+                            <div><small>Llámanos</small><strong>(01) 640-9608</strong></div></div>
+                        <div class="contacto-item"><i class="bi bi-whatsapp"></i>
+                            <div><small>WhatsApp</small><strong>979 706 911</strong></div></div>
+                        <div class="contacto-item"><i class="bi bi-envelope-fill"></i>
+                            <div><small>Correo</small><strong class="text-break">atencionalcliente@cableperu.pe</strong></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <form id="formContacto" class="form-contacto">
+                    <h3 class="fw-bold mb-3">Envíanos un mensaje</h3>
+                    <div class="row g-3">
+                        <div class="col-md-6"><label for="cNombre">Nombre</label><input id="cNombre" class="form-control" required></div>
+                        <div class="col-md-6"><label for="cTelefono">Teléfono</label><input id="cTelefono" type="tel" class="form-control" required></div>
+                        <div class="col-12"><label for="cCorreo">Correo</label><input id="cCorreo" type="email" class="form-control" required></div>
+                        <div class="col-12"><label for="cMensaje">Mensaje</label><textarea id="cMensaje" rows="4" class="form-control" required></textarea></div>
+                        <div class="col-12"><button type="submit" class="btn btn-principal"><i class="bi bi-send"></i> Enviar mensaje</button></div>
+                    </div>
+                    <div id="resultadoContacto"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

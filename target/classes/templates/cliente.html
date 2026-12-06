@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mi cuenta')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('cuenta')}"></nav>
+
+<header class="page-hero">
+    <div class="container">
+        <span>MI CUENTA</span>
+        <h1>Hola, <span th:text="${cliente.nombre}">Cliente</span></h1>
+        <p>Solicita un plan y sigue el estado de tus solicitudes, contratos e instalaciones.</p>
+    </div>
+</header>
+
+<section class="seccion">
+    <div class="container">
+
+        <div th:if="${ok}" class="alert alert-success" th:text="${ok}"></div>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-lg-6">
+                <form id="formSolicitud" th:action="@{/cliente/solicitud}" method="post" class="form-contacto h-100">
+                    <h3 class="fw-bold mb-3">Nueva solicitud</h3>
+                    <label for="idPlan">Plan</label>
+                    <select id="idPlan" name="idPlan" class="form-select mb-3" required>
+                        <option value="">Selecciona un plan</option>
+                        <option th:each="p : ${planes}" th:value="${p.idPlan}" th:text="${p.consultarPlan()}" th:selected="${planSeleccionado != null and planSeleccionado == p.idPlan}"></option>
+                    </select>
+                    <label for="zona">Distrito de instalación</label>
+                    <select id="zona" name="zona" class="form-select mb-1" required>
+                        <option value="">Selecciona tu distrito</option>
+                        <option th:each="z : ${zonas}" th:value="${z}" th:text="${z}"></option>
+                    </select>
+                    <div class="form-text mb-3">¿Tu distrito no aparece? Por ahora solo atendemos los de la lista;
+                        revisa la <a th:href="@{/cobertura}">cobertura</a>.</div>
+                    <div class="form-text mb-3">Se instalará en tu dirección registrada:
+                        <strong id="direccionRegistrada" th:text="${cliente.direccion}">Av. ...</strong>
+                        (puedes cambiarla en <em>Mis datos</em>).</div>
+                    <button type="button" id="btnSolicitar" class="btn btn-principal"><i class="bi bi-send"></i> Solicitar</button>
+                </form>
+            </div>
+            <div class="col-lg-6">
+                <form th:action="@{/cliente/datos}" method="post" class="form-contacto h-100">
+                    <h3 class="fw-bold mb-3">Mis datos</h3>
+                    <div class="row g-3">
+                        <div class="col-12"><label>Nombre</label><input name="nombre" class="form-control" th:value="${cliente.nombre}" required></div>
+                        <div class="col-md-6"><label>Teléfono</label><input name="telefono" class="form-control" th:value="${cliente.telefono}" required></div>
+                        <div class="col-md-6"><label>Correo</label><input type="email" name="correo" class="form-control" th:value="${cliente.correo}" required></div>
+                        <div class="col-12"><label>Dirección</label><input name="direccion" class="form-control" th:value="${cliente.direccion}" required></div>
+                        <div class="col-12">
+                            <a class="small fw-semibold text-decoration-none" data-bs-toggle="collapse" href="#cambioPassword" role="button">
+                                <i class="bi bi-key"></i> Cambiar contraseña (opcional)</a>
+                            <div class="collapse mt-2" id="cambioPassword">
+                                <div class="row g-3">
+                                    <div class="col-12"><label>Contraseña actual</label>
+                                        <div class="input-group"><input type="password" name="passwordActual" class="form-control" autocomplete="current-password"><button type="button" class="btn btn-outline-secondary toggle-password" aria-label="Mostrar contraseña"><i class="bi bi-eye"></i></button></div></div>
+                                    <div class="col-md-6"><label>Contraseña nueva</label>
+                                        <div class="input-group"><input type="password" name="passwordNueva" minlength="6" class="form-control" autocomplete="new-password"><button type="button" class="btn btn-outline-secondary toggle-password" aria-label="Mostrar contraseña"><i class="bi bi-eye"></i></button></div></div>
+                                    <div class="col-md-6"><label>Confirmar contraseña nueva</label>
+                                        <div class="input-group"><input type="password" name="passwordConfirmar" minlength="6" class="form-control" autocomplete="new-password"><button type="button" class="btn btn-outline-secondary toggle-password" aria-label="Mostrar contraseña"><i class="bi bi-eye"></i></button></div></div>
+                                    <div class="col-12 form-text mt-1">Déjalo vacío si no quieres cambiarla. Mínimo 6 caracteres.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12"><button class="btn btn-principal">Guardar cambios</button></div>
+                    </div>
+                </form>
+                <div class="text-end mt-2">
+                    <button type="button" class="btn btn-link text-danger p-0" data-bs-toggle="modal" data-bs-target="#modalEliminarCuenta">
+                        <i class="bi bi-trash"></i> Eliminar mi cuenta
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="titulo-seccion"><h2 class="fs-2">Mis solicitudes</h2></div>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Código</th><th>Fecha</th><th>Plan</th><th>Zona</th><th>Estado</th><th>Contrato</th><th>Instalación</th></tr></thead>
+                <tbody>
+                <tr th:each="s : ${solicitudes}">
+                    <td class="fw-semibold" th:text="${s.codigo()}"></td>
+                    <td th:text="${s.fechaSolicitud}"></td>
+                    <td th:text="${s.plan.nombre}"></td>
+                    <td th:text="${s.zonaCobertura}"></td>
+                    <td><span class="badge" th:text="${s.estado}"
+                              th:classappend="${s.estado.name() == 'APROBADA'} ? 'text-bg-success' : (${s.estado.name() == 'RECHAZADA'} ? 'text-bg-danger' : 'text-bg-warning')"></span></td>
+                    <td><span th:each="c : ${s.contrataciones}" th:text="${c.numeroContrato}"></span>
+                        <span th:if="${#lists.isEmpty(s.contrataciones)}" class="text-muted">—</span></td>
+                    <td><th:block th:each="c : ${s.contrataciones}">
+                            <span th:if="${c.instalacion != null}" th:text="${c.instalacion.estado} + ' · ' + ${c.instalacion.fechaProgramada}"></span>
+                            <span th:if="${c.instalacion == null}" class="text-muted">Por programar</span>
+                        </th:block>
+                        <span th:if="${#lists.isEmpty(s.contrataciones)}" class="text-muted">—</span></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(solicitudes)}"><td colspan="7" class="text-center text-muted">Aún no tienes solicitudes.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Modal: eliminar la cuenta del cliente -->
+<div class="modal fade" id="modalEliminarCuenta" tabindex="-1">
+    <div class="modal-dialog">
+        <form th:action="@{/cliente/eliminar-cuenta}" method="post" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-exclamation-triangle text-danger"></i> Eliminar mi cuenta</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">
+                    ¿Estás seguro de que quieres eliminar tu cuenta? Se eliminarán también tus
+                    solicitudes, contratos e instalaciones. <strong>Esta acción no se puede deshacer.</strong>
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-danger">Sí, eliminar mi cuenta</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: confirmar la solicitud de un plan -->
+<div class="modal fade" id="modalConfirmarSolicitud" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-question-circle text-primary"></i> Confirmar solicitud</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">¿Estás seguro de solicitar el plan <strong id="confPlan"></strong>
+                    en <strong id="confZona"></strong>? Se instalará en tu dirección registrada:
+                    <strong id="confDireccion"></strong>.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                <button type="button" id="btnConfirmarSolicitud" class="btn btn-primary">Sí, solicitar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script>
+    // "Solicitar": valida el formulario y pide confirmación antes de enviarlo
+    const formSolicitud = document.getElementById('formSolicitud');
+    const modalSolicitud = new bootstrap.Modal('#modalConfirmarSolicitud');
+    document.getElementById('btnSolicitar').addEventListener('click', () => {
+        if (!formSolicitud.reportValidity()) return;
+        const plan = document.getElementById('idPlan');
+        const zona = document.getElementById('zona');
+        document.getElementById('confPlan').textContent = plan.options[plan.selectedIndex].text;
+        document.getElementById('confZona').textContent = zona.value;
+        document.getElementById('confDireccion').textContent = document.getElementById('direccionRegistrada').textContent;
+        modalSolicitud.show();
+    });
+    document.getElementById('btnConfirmarSolicitud').addEventListener('click', () => formSolicitud.submit());
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Servicios')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('servicios')}"></nav>
+
+<header class="page-hero">
+    <div class="container">
+        <span>SERVICIOS</span>
+        <h1>Todo lo que necesitas para estar conectado</h1>
+        <p>Internet, televisión y atención pensada para facilitar tu experiencia.</p>
+    </div>
+</header>
+
+<section class="seccion servicios">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3"><div class="servicio-card">
+                <div class="servicio-icono"><i class="bi bi-wifi"></i></div>
+                <h3>Internet</h3><p>Internet de alta velocidad mediante conexión de fibra óptica.</p>
+                <a th:href="@{/planes}">Ver planes <i class="bi bi-arrow-right"></i></a></div></div>
+            <div class="col-md-6 col-lg-3"><div class="servicio-card">
+                <div class="servicio-icono"><i class="bi bi-tv"></i></div>
+                <h3>Televisión</h3><p>Disfruta de canales y entretenimiento para toda la familia.</p>
+                <a th:href="@{/planes}">Conocer más <i class="bi bi-arrow-right"></i></a></div></div>
+            <div class="col-md-6 col-lg-3"><div class="servicio-card">
+                <div class="servicio-icono"><i class="bi bi-collection-play"></i></div>
+                <h3>Planes Combo</h3><p>Combina Internet y televisión en un solo plan.</p>
+                <a th:href="@{/planes}">Ver planes <i class="bi bi-arrow-right"></i></a></div></div>
+            <div class="col-md-6 col-lg-3"><div class="servicio-card">
+                <div class="servicio-icono"><i class="bi bi-headset"></i></div>
+                <h3>Atención</h3><p>Consulta tus solicitudes y recibe ayuda del equipo.</p>
+                <a th:href="@{/seguimiento}">Consultar <i class="bi bi-arrow-right"></i></a></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="seccion" style="background: var(--gris-claro);">
+    <div class="container">
+        <div class="titulo-seccion">
+            <span>¿CÓMO CONTRATAR?</span>
+            <h2>Del registro a tu instalación</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg"><div class="paso"><span class="num">1</span><h3>Regístrate</h3><p>Crea tu cuenta de cliente.</p></div></div>
+            <div class="col-sm-6 col-lg"><div class="paso"><span class="num">2</span><h3>Solicita tu plan</h3><p>Elige un plan y tu zona de cobertura.</p></div></div>
+            <div class="col-sm-6 col-lg"><div class="paso"><span class="num">3</span><h3>Aprobación</h3><p>Tu solicitud se revisa: pendiente, aprobada o rechazada.</p></div></div>
+            <div class="col-sm-6 col-lg"><div class="paso"><span class="num">4</span><h3>Contrato</h3><p>Se genera tu número de contrato.</p></div></div>
+            <div class="col-sm-12 col-lg"><div class="paso"><span class="num">5</span><h3>Instalación</h3><p>Programamos y realizamos la instalación.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

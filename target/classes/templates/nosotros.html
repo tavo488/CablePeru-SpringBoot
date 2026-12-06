@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nosotros')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('nosotros')}"></nav>
+
+<header class="page-hero">
+    <div class="container">
+        <span>NOSOTROS</span>
+        <h1>Conectamos contigo</h1>
+        <p>Somos Cable Perú, una empresa de telecomunicaciones que lleva Internet y televisión a hogares y empresas.</p>
+    </div>
+</header>
+
+<section class="seccion">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="bloque-info"><i class="bi bi-bullseye"></i><h3>Misión</h3>
+                    <p>Brindar servicios de Internet y televisión confiables, con una atención cercana y procesos simples para el cliente.</p></div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="bloque-info"><i class="bi bi-eye"></i><h3>Visión</h3>
+                    <p>Ser la opción preferida de conectividad en las zonas donde operamos, reconocida por su calidad y compromiso.</p></div>
+            </div>
+            <div class="col-md-12 col-lg-4">
+                <div class="bloque-info"><i class="bi bi-heart"></i><h3>Valores</h3>
+                    <p>Cercanía, transparencia, responsabilidad y mejora continua en cada atención e instalación.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="seccion" style="background: var(--gris-claro);">
+    <div class="container">
+        <div class="titulo-seccion">
+            <span>¿POR QUÉ ELEGIRNOS?</span>
+            <h2>Un servicio pensado para ti</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3"><div class="paso"><span class="num"><i class="bi bi-lightning-charge"></i></span><h3>Fibra óptica</h3><p>Velocidad estable para tu hogar.</p></div></div>
+            <div class="col-sm-6 col-lg-3"><div class="paso"><span class="num"><i class="bi bi-headset"></i></span><h3>Atención cercana</h3><p>Personal de atención al cliente que te acompaña.</p></div></div>
+            <div class="col-sm-6 col-lg-3"><div class="paso"><span class="num"><i class="bi bi-tools"></i></span><h3>Instalación técnica</h3><p>Técnicos de campo que programan y realizan tu instalación.</p></div></div>
+            <div class="col-sm-6 col-lg-3"><div class="paso"><span class="num"><i class="bi bi-search"></i></span><h3>Seguimiento</h3><p>Consulta el estado de tu solicitud en línea.</p></div></div>
+        </div>
+        <div class="text-center mt-5">
+            <a th:href="@{/planes}" class="btn btn-principal">Ver planes</a>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

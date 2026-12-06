@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Planes')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('planes')}"></nav>
+
+<header class="page-hero">
+    <div class="container">
+        <span>PLANES</span>
+        <h1>Elige el plan ideal para ti</h1>
+        <p>Encuentra una opción que se adapte a tus necesidades.</p>
+    </div>
+</header>
+
+<section class="seccion planes">
+    <div class="container">
+        <div class="filtro-planes">
+            <button type="button" class="btn activo" data-filtro="TODOS">Todos</button>
+            <button type="button" class="btn" th:each="t : ${tiposPlan}" th:data-filtro="${t}" th:text="${t}">INTERNET</button>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4" th:each="p : ${planes}" th:data-tipo="${p.tipo}">
+                <div class="plan-card">
+                    <img class="plan-img" th:src="@{${p.imagenUrl()}}" th:alt="${p.tipo}">
+                    <div class="plan-header">
+                        <span class="plan-tipo" th:text="${p.tipo}">INTERNET</span>
+                        <h3 th:text="${p.nombre}">Plan</h3>
+                    </div>
+                    <div class="plan-precio"><span>S/</span><strong th:text="${#numbers.formatDecimal(p.precio, 1, 0)}">50</strong><small>/mes</small></div>
+                    <p class="px-3 text-muted" th:text="${p.descripcion}"></p>
+                    <a th:href="@{/cliente(plan=${p.idPlan})}" class="btn btn-plan">Quiero este plan</a>
+                </div>
+            </div>
+        </div>
+
+        <p id="sinPlanes" class="text-center text-muted mt-4" th:classappend="${#lists.isEmpty(planes)} ? '' : 'd-none'">Por ahora no hay planes disponibles.</p>
+        <p class="text-center text-muted small mt-4 mb-0">Para solicitar un plan necesitas una cuenta de cliente; te pediremos iniciar sesión.</p>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
